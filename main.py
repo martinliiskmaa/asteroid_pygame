@@ -3,7 +3,7 @@ from constants import *
 from logger import log_state
 from player import *
 
-
+dt = 0
 def main():
     print("Starting Asteroids with pygame version: VERSION")
     print(f"Screen width: {SCREEN_WIDTH}"
@@ -22,6 +22,7 @@ def main():
                 pygame.quit()
         screen.fill((0, 0, 0))
         player.draw(screen)
+        player.update(dt)
         pygame.display.flip()
         dt = time.tick(60) / 1000
 
